@@ -1,0 +1,97 @@
+/* ===== 1. Variabel warna & ukuran (ubah di sini, semua ikut berubah) ===== */
+:root {
+  --lavender: #b9a7f5;
+  --lavender-soft: #ece6ff;
+  --pink: #ffb3cf;
+  --pink-soft: #ffe3ef;
+  --peach: #ffd2b3;
+  --peach-soft: #fff0e3;
+  --cream: #fffaf2;
+  --accent: #6d4fc2;
+  --purple: var(--accent);
+  --card: #ffffff;
+  --muted: #7a6aa8;
+  --purple-dark: #3b2a66;
+  --radius: 22px;
+  --shadow: 0 8px 24px rgba(109, 79, 194, .12);
+}
+
+/* ===== 2. Reset & dasar ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Nunito", system-ui, sans-serif;
+  color: var(--purple-dark);
+  background: linear-gradient(160deg, var(--cream) 0%, var(--lavender-soft) 100%) fixed;
+  line-height: 1.5;
+}
+h1, h2 { font-family: "Baloo 2", "Nunito", sans-serif; line-height: 1.15; }
+ul { list-style: none; }
+
+/* ===== 3. Layout ===== */
+.container { max-width: 960px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+.card { background: var(--card); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+
+/* ===== 4. Topbar ===== */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 16px; background: rgba(255, 250, 242, .85); backdrop-filter: blur(8px);
+}
+.brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.3rem; color: var(--purple); text-decoration: none; }
+.nav { display: flex; gap: 6px; }
+.nav a { padding: 6px 12px; border-radius: 99px; color: var(--purple-dark); text-decoration: none; font-weight: 600; font-size: .9rem; }
+.nav a.active, .nav a:hover { background: var(--lavender-soft); color: var(--purple); }
+
+/* ===== 5. Hero ===== */
+.hero { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: linear-gradient(135deg, var(--pink-soft), var(--lavender-soft) 60%, var(--peach-soft)); }
+.eyebrow { font-size: .85rem; font-weight: 700; color: var(--purple); }
+.hero h1 { font-size: 1.7rem; margin: 2px 0; }
+.tagline { font-weight: 800; color: var(--purple); }
+.bubble { margin-top: 10px; display: inline-block; background: var(--card); padding: 8px 12px; border-radius: 14px; font-size: .9rem; }
+.mascot { flex: 0 0 auto; width: 110px; animation: float 3s ease-in-out infinite; }
+.mascot svg, .mascot img { width: 100%; height: auto; display: block; }
+@keyframes float { 50% { transform: translateY(-6px); } }
+
+/* ===== 6. Statistik ===== */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.stat { text-align: center; padding: 14px 8px; }
+.stat-ico { font-size: 1.4rem; }
+.stat strong { display: block; font-family: "Baloo 2", sans-serif; font-size: 1.5rem; color: var(--purple); }
+.stat small { color: var(--muted); font-weight: 600; font-size: .75rem; }
+
+/* ===== 7. Target harian ===== */
+.section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.section-head h2, .section-title { font-size: 1.2rem; }
+.section-title { margin: 4px 0 10px; }
+.btn-ghost { border: 0; background: var(--lavender-soft); color: var(--purple); font: inherit; font-weight: 700; font-size: .8rem; padding: 6px 12px; border-radius: 99px; cursor: pointer; }
+.progress { height: 10px; background: var(--lavender-soft); border-radius: 99px; overflow: hidden; margin-bottom: 12px; }
+.progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--pink), var(--purple)); border-radius: 99px; transition: width .4s; }
+.targets { display: grid; gap: 8px; }
+.targets label { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: var(--cream); cursor: pointer; font-weight: 600; }
+.targets input { width: 22px; height: 22px; accent-color: var(--purple); flex: 0 0 auto; }
+.targets .done span { text-decoration: line-through; opacity: .55; }
+.tag { margin-left: auto; font-size: .7rem; background: var(--peach); padding: 2px 8px; border-radius: 99px; font-weight: 800; }
+
+/* ===== 8. Kartu subtes ===== */
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.subtest { padding: 16px; text-align: left; border: 0; cursor: pointer; font: inherit; color: inherit; transition: transform .15s; }
+.subtest:hover { transform: translateY(-3px); }
+.subtest .emoji { font-size: 1.6rem; }
+.subtest h3 { font-family: "Baloo 2", sans-serif; margin-top: 4px; }
+.subtest p { font-size: .8rem; opacity: .8; }
+.subtest .soon { display: inline-block; margin-top: 6px; font-size: .7rem; font-weight: 800; background: rgba(255,255,255,.7); padding: 2px 8px; border-radius: 99px; }
+
+.footer { text-align: center; padding: 24px 16px 32px; font-size: .85rem; color: var(--muted); }
+
+/* ===== 9. Responsif ===== */
+@media (min-width: 600px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+  .hero h1 { font-size: 2.2rem; }
+  .mascot { width: 150px; }
+}
+@media (min-width: 900px) {
+  .container { padding: 24px; }
+  .stat strong { font-size: 2rem; }
+  .mascot { width: 190px; }
+}

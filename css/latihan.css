@@ -1,0 +1,42 @@
+/* Tambahan gaya untuk halaman latihan. Dimuat setelah style.css */
+
+.back-link { display: inline-block; font-weight: 700; color: var(--purple); text-decoration: none; margin-bottom: 4px; }
+
+.quiz-meta { display: flex; justify-content: space-between; font-weight: 700; font-size: .85rem; color: var(--purple); margin-bottom: 8px; }
+.question { font-family: "Baloo 2", sans-serif; font-size: 1.15rem; margin: 14px 0; line-height: 1.35; }
+
+.options { display: grid; gap: 10px; }
+.option {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+  padding: 12px; border: 2px solid var(--lavender-soft); border-radius: 16px;
+  background: var(--cream); font: inherit; font-weight: 600; color: inherit; cursor: pointer;
+  transition: transform .1s, border-color .2s;
+}
+.option:hover:not(:disabled) { border-color: var(--lavender); transform: translateY(-1px); }
+.option .letter {
+  flex: 0 0 auto; width: 30px; height: 30px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--lavender-soft); color: var(--purple); font-weight: 800;
+}
+.option:disabled { cursor: default; }
+.option.correct { border-color: #5cc98a; background: #e8fbf0; }
+.option.correct .letter { background: #5cc98a; color: #fff; }
+.option.wrong { border-color: #ff8fa8; background: var(--card)0f3; }
+.option.wrong .letter { background: #ff8fa8; color: #fff; }
+
+.explain { margin-top: 14px; padding: 14px; border-radius: 16px; background: var(--peach-soft); }
+.explain strong { display: block; margin-bottom: 4px; }
+.btn {
+  display: inline-block; margin-top: 14px; padding: 12px 22px; border: 0; border-radius: 99px;
+  background: linear-gradient(90deg, var(--pink), var(--purple)); color: #fff;
+  font: inherit; font-weight: 800; cursor: pointer; text-decoration: none;
+}
+.btn.secondary { background: var(--lavender-soft); color: var(--purple); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.result { text-align: center; }
+.result .mascot { margin: 0 auto 8px; width: 130px; }
+.score { font-family: "Baloo 2", sans-serif; font-size: 3rem; color: var(--purple); line-height: 1; }
+.wrong-list { text-align: left; margin-top: 16px; display: grid; gap: 8px; }
+.wrong-list li { background: var(--pink-soft); padding: 10px 12px; border-radius: 14px; font-size: .9rem; }
+
+.hidden { display: none !important; }

@@ -1,0 +1,36 @@
+/* Navigasi 10 menu, warna sage, form, dan halaman "segera hadir". Dimuat setelah style.css */
+:root { --sage: #b7d3b0; --sage-soft: #e8f3e4; }
+
+/* ----- Topbar + menu yang bisa digeser ----- */
+.topbar { flex-wrap: wrap; gap: 6px 12px; }
+.nav { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { white-space: nowrap; flex: 0 0 auto; }
+@media (min-width: 1200px) {
+  .topbar { padding-left: max(16px, calc((100vw - 1100px) / 2)); padding-right: max(16px, calc((100vw - 1100px) / 2)); }
+  .nav { order: 0; width: auto; padding-bottom: 0; }
+}
+
+/* ----- Jam real-time di dashboard ----- */
+.clock { font-family: "Baloo 2", sans-serif; font-size: 1.5rem; color: var(--purple); line-height: 1.1; }
+
+/* ----- Halaman "segera hadir" ----- */
+.stub { text-align: center; padding: 32px 18px; background: linear-gradient(135deg, var(--sage-soft), var(--cream)); }
+.stub-ico { font-size: 3rem; }
+.stub h1 { font-size: 1.6rem; margin: 6px 0; }
+.stub p { max-width: 420px; margin: 8px auto; }
+.stub .tag { display: inline-block; margin: 6px 0; }
+
+/* ----- Form profil ----- */
+.field { display: grid; gap: 4px; margin-bottom: 12px; font-weight: 700; font-size: .9rem; }
+.field input {
+  font: inherit; font-weight: 600; padding: 10px 12px; border-radius: 14px;
+  border: 2px solid var(--lavender-soft); background: var(--cream); color: var(--purple-dark);
+}
+.field input:focus { outline: none; border-color: var(--lavender); }
+.field small { font-weight: 600; color: var(--muted); }
+.form-grid { display: grid; gap: 0 12px; }
+@media (min-width: 600px) { .form-grid { grid-template-columns: 1fr 1fr; } }
+.notice { background: var(--sage-soft); border-radius: 16px; padding: 12px 14px; font-size: .88rem; margin-top: 12px; }
+.msg { margin-top: 10px; font-weight: 700; color: var(--purple); min-height: 1.4em; }
+.btn.danger { background: var(--pink-soft); color: #c0396b; }
