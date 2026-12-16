@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#b9a7f5" />
+  <title>Arsip Soal – Lulastudy</title>
+  <meta name="description" content="Grow every day, shine someday. Persiapan SNBT 2027 bersama Lula." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/latihan.css" />
+  <link rel="stylesheet" href="../css/nav.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <script src="../js/theme.js"></script>
+</head>
+<body data-root="../" data-page="arsip">
+
+  <header class="topbar">
+    <a class="brand" href="../index.html">✨ Lulastudy</a>
+    <nav class="nav" id="mainNav" aria-label="Menu utama"></nav>
+  </header>
+
+  <main class="container">
+
+    <section class="card">
+      <h1 class="section-title">Arsip Soal 🗂️</h1>
+      <p class="muted">Semua soal ada di sini: bawaan dan milikmu. Kamu bisa menambah soal sendiri, mengisi kunci nanti, dan meminta bantuan AI lewat salin-tempel.</p>
+      <div class="chips" id="tabs"><button class="chip on" data-t="arsip" type="button">🗂️ Arsip</button><button class="chip" data-t="tambah" type="button">➕ Tambah</button><button class="chip" data-t="ai" type="button">🤖 Bantuan AI</button><button class="chip" data-t="riwayat" type="button">📈 Riwayat harian</button></div>
+    </section>
+
+    <section class="card pane" data-t="arsip">
+      <div class="chips" id="sum"></div>
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px"><select id="fSub"></select><select id="fLvl"></select>
+        <select id="fSrc"><option value="">Semua sumber</option><option value="bank">Bawaan</option><option value="mine">Soalku</option><option value="pending">Belum ada kunci</option></select></div>
+      <input id="fTxt" placeholder="Cari kata di soal…" style="width:100%;margin-top:8px" />
+      <p class="muted" id="cnt"></p>
+      <div id="list"></div>
+      <button class="btn secondary" id="more" type="button" hidden>Tampilkan lebih banyak</button>
+    </section>
+
+    <section class="card pane" data-t="tambah" hidden>
+      <h2 style="margin-top:0">Tambah / ubah soal</h2>
+      <label>Subtes <select id="aSub"></select></label> <label>Level <select id="aLvl"></select></label>
+      <label>Bacaan (opsional)<textarea id="aPas" rows="3" style="width:100%"></textarea></label>
+      <label>Pertanyaan<textarea id="aQ" rows="2" style="width:100%"></textarea></label>
+      <label>A <input id="aO0" style="width:100%" /></label><label>B <input id="aO1" style="width:100%" /></label><label>C <input id="aO2" style="width:100%" /></label>
+      <label>D <input id="aO3" style="width:100%" /></label><label>E <input id="aO4" style="width:100%" /></label>
+      <label>Kunci jawaban <select id="aKey"><option value="-1">⏳ Belum tahu (isi nanti / tanya AI)</option><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option><option value="4">E</option></select></label>
+      <label>Pembahasan (opsional)<textarea id="aExp" rows="2" style="width:100%"></textarea></label>
+      <label>Sumber (opsional) <input id="aSrc" style="width:100%" placeholder="mis. buku latihan, tryout sekolah" /></label>
+      <div class="btn-row"><button class="btn" id="aSave" type="button">Simpan soal</button><button class="btn secondary" id="aReset" type="button">Kosongkan</button></div>
+      <p class="msg" id="aMsg" role="status"></p>
+      <details style="margin-top:12px"><summary class="link" style="cursor:pointer">Tempel banyak soal sekaligus (JSON)</summary>
+        <p class="muted">Bentuk: [{"subtes":"pu","level":"menengah","q":"...","options":["a","b","c","d","e"],"answer":0,"explanation":"..."}]. Kalau "answer" kosong, soal berstatus ⏳ belum ada kunci.</p>
+        <textarea id="jBox" rows="5" style="width:100%"></textarea><button class="btn secondary small" id="jImport" type="button">Impor</button><p class="msg" id="jMsg" role="status"></p></details>
+    </section>
+
+    <section class="card pane" data-t="ai" hidden>
+      <h2 style="margin-top:0">Bantuan AI (salin-tempel)</h2>
+      <p class="muted">Lulastudy <b>tidak terhubung ke AI</b> (tidak ada server atau API berbayar). Caranya: salin prompt, tempel ke chat AI pilihanmu (misalnya Claude), lalu tempel balasannya di sini. AI bisa salah, jadi soal yang dijawab AI ditandai "cek lagi".</p>
+      <h3>A. Minta AI menjawab soalku yang belum punya kunci</h3>
+      <div id="aiPick"></div>
+      <textarea id="pAns" rows="6" style="width:100%" readonly></textarea>
+      <button class="btn small" id="pAnsCopy" type="button">📋 Salin prompt</button>
+      <textarea id="rBox" rows="4" style="width:100%;margin-top:8px" placeholder="Tempel balasan AI (JSON) di sini"></textarea>
+      <button class="btn secondary small" id="rApply" type="button">Terapkan jawaban</button>
+      <p class="msg" id="aiMsg" role="status"></p>
+      <h3 style="margin-top:18px">B. Minta AI membuatkan soal baru</h3>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><select id="gSub"></select><select id="gLvl"></select><input id="gN" type="number" min="1" max="15" value="5" style="width:70px" title="jumlah soal" /><input id="gTopik" placeholder="topik (opsional)" /></div>
+      <textarea id="pGen" rows="6" style="width:100%;margin-top:8px" readonly></textarea>
+      <button class="btn small" id="pGenCopy" type="button">📋 Salin prompt</button>
+      <textarea id="gBox" rows="4" style="width:100%;margin-top:8px" placeholder="Tempel balasan AI (JSON) di sini"></textarea>
+      <button class="btn secondary small" id="gImport" type="button">Tambahkan ke Arsip</button>
+      <p class="msg" id="genMsg" role="status"></p>
+    </section>
+
+    <section class="card pane" data-t="riwayat" hidden>
+      <h2 style="margin-top:0">Riwayat & evaluasi kuis harian</h2>
+      <div id="hSum"></div>
+      <div id="hList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">Dibuat dengan 💜 untuk pejuang SNBT 2027 · Lulastudy · Soal contoh orisinal, bukan soal resmi SNBT</footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/charts.js"></script>
+  <script src="../js/mascot.js"></script>
+  <script src="../js/stats.js"></script>
+  <script src="../js/tryout.js"></script>
+  <script src="../js/materi.js"></script>
+  <script src="../js/plan.js"></script>
+  <script src="../js/bank-soal.js"></script>
+  <script src="../js/soal-tambahan.js"></script>
+  <script src="../js/bacaan-data.js"></script>
+  <script src="../js/kartu-data.js"></script>
+  <script src="../js/lip-data.js"></script>
+  <script src="../js/bantu-en.js"></script>
+  <script src="../js/srs.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/arsip.js"></script>
+</body>
+</html>

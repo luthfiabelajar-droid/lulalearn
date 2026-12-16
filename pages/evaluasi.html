@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#b9a7f5" />
+  <title>Evaluasi – Lulastudy</title>
+  <meta name="description" content="Grow every day, shine someday. Persiapan SNBT 2027 bersama Lula." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/latihan.css" />
+  <link rel="stylesheet" href="../css/nav.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <script src="../js/theme.js"></script>
+</head>
+<body data-root="../" data-page="evaluasi">
+
+  <header class="topbar">
+    <a class="brand" href="../index.html">✨ Lulastudy</a>
+    <nav class="nav" id="mainNav" aria-label="Menu utama"></nav>
+  </header>
+
+  <main class="container">
+
+    <section class="card">
+      <h1 class="section-title">Evaluasi Belajar</h1>
+      <div class="chips" id="rangeChips"></div>
+      <div class="mini-stats four" id="evStats"></div>
+    </section>
+    <section class="card"><h2 class="section-title">Akurasi per Subtes</h2><div class="tbl-wrap" id="evTable"></div></section>
+    <section class="two-col">
+      <div class="card"><h2 class="section-title">Dikuasai & Kelemahan</h2><div class="stack" id="evStrength"></div></div>
+      <div class="card"><h2 class="section-title">Rekomendasi Berikutnya</h2><div class="stack" id="evReco"></div></div>
+    </section>
+    <section class="card">
+      <h2 class="section-title">Catat Belajar di Aplikasi Lain</h2>
+      <p class="muted">Lulastudy tidak terhubung otomatis ke aplikasi lain (misal GO Expert). Catat hasilnya manual di sini agar ikut masuk statistik.</p>
+      <form id="extForm" novalidate>
+        <div class="form-grid">
+          <label class="field">Nama aplikasi<input id="xApp" value="GO Expert" maxlength="40" /></label>
+          <label class="field">Subtes (opsional)<select id="xSub"></select></label>
+          <label class="field">Durasi (menit)<input id="xMin" type="number" min="0" max="600" inputmode="numeric" /></label>
+          <label class="field">Jumlah soal<input id="xTotal" type="number" min="0" max="500" inputmode="numeric" /></label>
+          <label class="field">Jawaban benar<input id="xCorrect" type="number" min="0" max="500" inputmode="numeric" /></label>
+          <label class="field">Catatan<input id="xNote" maxlength="100" /></label>
+        </div>
+        <button class="btn" type="submit">Simpan catatan</button>
+        <p class="msg" id="xMsg" role="status"></p>
+      </form>
+    </section>
+    <section class="card"><h2 class="section-title">Riwayat Belajar</h2><div class="stack" id="history"></div></section>
+  </main>
+
+  <footer class="footer">Dibuat dengan 💜 untuk pejuang SNBT 2027 · Lulastudy · Soal contoh orisinal, bukan soal resmi SNBT</footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/charts.js"></script>
+  <script src="../js/mascot.js"></script>
+  <script src="../js/stats.js"></script>
+  <script src="../js/tryout.js"></script>
+  <script src="../js/materi.js"></script>
+  <script src="../js/plan.js"></script>
+  <script src="../js/bank-soal.js"></script>
+  <script src="../js/soal-tambahan.js"></script>
+  <script src="../js/bacaan-data.js"></script>
+  <script src="../js/kartu-data.js"></script>
+  <script src="../js/lip-data.js"></script>
+  <script src="../js/bantu-en.js"></script>
+  <script src="../js/srs.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/evaluasi.js"></script>
+</body>
+</html>

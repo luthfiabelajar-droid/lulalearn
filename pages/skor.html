@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#b9a7f5" />
+  <title>Skor Tryout – Lulastudy</title>
+  <meta name="description" content="Grow every day, shine someday. Persiapan SNBT 2027 bersama Lula." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/latihan.css" />
+  <link rel="stylesheet" href="../css/nav.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <script src="../js/theme.js"></script>
+</head>
+<body data-root="../" data-page="skor">
+
+  <header class="topbar">
+    <a class="brand" href="../index.html">✨ Lulastudy</a>
+    <nav class="nav" id="mainNav" aria-label="Menu utama"></nav>
+  </header>
+
+  <main class="container">
+
+    <section class="card">
+      <div class="row between"><span class="kicker">Target kampus impian</span></div>
+      <h1 id="tCampus" style="margin-top:6px"></h1><p class="muted" id="tProdi"></p>
+      <div class="mini" style="text-align:left;margin:10px 0"><small>Target skor</small><strong id="tTarget">–</strong></div>
+      <div class="progress"><div class="progress-bar" id="sBar"></div></div><p class="muted" id="sBarTxt"></p>
+      <details><summary class="link" style="cursor:pointer">✎ Atur target kampus & skor</summary>
+        <form id="targetForm" novalidate style="margin-top:10px"><div class="form-grid">
+          <label class="field">Kampus<input id="fCampus" maxlength="80" /></label><label class="field">Program studi / fakultas<input id="fProdi" maxlength="80" /></label>
+          <label class="field">Target skor<input id="fTarget" type="number" min="0" inputmode="numeric" /></label>
+          <label class="field">Skor maksimal tryoutmu<input id="fMax" type="number" min="100" inputmode="numeric" /><small>Sesuaikan dengan skala yang dipakai penyelenggara tryoutmu.</small></label></div>
+          <button class="btn small" type="submit">Simpan target</button><p class="msg" id="tMsg" role="status"></p></form></details>
+    </section>
+    <section class="card">
+      <h2 class="section-title">Prediksi & Target</h2>
+      <p class="muted">Prediksi tryout berikutnya: <b id="sPred">–</b></p>
+      <div class="kv" id="sStats"></div>
+    </section>
+    <section class="card"><h2 class="section-title">Grafik Skor Tryout</h2><div id="sChart"></div></section>
+    <section class="card"><h2 class="section-title">Per Subtes</h2><div id="sSubs"></div></section>
+    <section class="card"><h2 class="section-title">Catatan Analisis</h2><div class="stack" id="sInsights"></div></section>
+    <section class="card">
+      <h2 class="section-title">Catat Tryout</h2>
+      <p class="muted">Skor dari tryout yang kamu ikuti (di aplikasi/bimbel lain) diinput manual. Lulastudy tidak terhubung otomatis ke penyedia tryout.</p>
+      <form id="tryForm" novalidate>
+        <div class="form-grid">
+          <label class="field">Nama paket<input id="xName" maxlength="60" placeholder="mis. Tryout 5" /></label><label class="field">Tanggal<input id="xDate" type="date" /></label>
+          <label class="field">Skor total<input id="xTotal" type="number" min="0" inputmode="decimal" /><small>Boleh kosong jika mengisi skor subtes (akan dirata-rata).</small></label>
+          <label class="field">Koreksi kesulitan paket (+/−, opsional)<input id="xOffset" type="number" inputmode="numeric" /><small>Jika paket terasa lebih sulit/mudah dari biasanya.</small></label>
+          <label class="field">Jumlah soal (opsional)<input id="xSoal" type="number" min="0" inputmode="numeric" /></label><label class="field">Jawaban benar (opsional)<input id="xCorrect" type="number" min="0" inputmode="numeric" /></label>
+        </div>
+        <p class="muted">Skor per subtes (opsional)</p><div class="form-grid" id="subInputs"></div>
+        <label class="field">Catatan<input id="xNote" maxlength="80" /></label>
+        <button class="btn" type="submit">Simpan tryout</button><p class="msg" id="xMsg" role="status"></p>
+      </form>
+    </section>
+    <section class="card"><h2 class="section-title">Riwayat Tryout</h2><div class="stack" id="sHistory"></div></section>
+  </main>
+
+  <footer class="footer">Dibuat dengan 💜 untuk pejuang SNBT 2027 · Lulastudy · Soal contoh orisinal, bukan soal resmi SNBT</footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/charts.js"></script>
+  <script src="../js/mascot.js"></script>
+  <script src="../js/stats.js"></script>
+  <script src="../js/tryout.js"></script>
+  <script src="../js/materi.js"></script>
+  <script src="../js/plan.js"></script>
+  <script src="../js/bank-soal.js"></script>
+  <script src="../js/soal-tambahan.js"></script>
+  <script src="../js/bacaan-data.js"></script>
+  <script src="../js/kartu-data.js"></script>
+  <script src="../js/lip-data.js"></script>
+  <script src="../js/bantu-en.js"></script>
+  <script src="../js/srs.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/skor.js"></script>
+</body>
+</html>
