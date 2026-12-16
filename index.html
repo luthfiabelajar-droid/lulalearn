@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#b9a7f5" />
+  <title>Dashboard – Lulastudy</title>
+  <meta name="description" content="Grow every day, shine someday. Persiapan SNBT 2027 bersama Lula." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/latihan.css" />
+  <link rel="stylesheet" href="css/nav.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body data-root="" data-page="dashboard">
+
+  <header class="topbar">
+    <a class="brand" href="index.html">✨ Lulastudy</a>
+    <nav class="nav" id="mainNav" aria-label="Menu utama"></nav>
+  </header>
+
+  <main class="container">
+
+    <section class="hero card">
+      <div class="hero-text">
+        <p class="eyebrow" id="today">Hari ini</p>
+        <p class="clock" id="clock">--:--:--</p>
+        <h1 id="greeting">Halo!</h1>
+        <p class="tagline">Grow every day, shine someday.</p>
+        <p class="bubble" id="motivation"></p>
+      </div>
+      <div class="mascot" id="mascot" aria-label="Maskot Lula"></div>
+    </section>
+
+    <section class="stats" aria-label="Ringkasan">
+      <div class="card stat"><span class="stat-ico">⏳</span><strong id="countdown">–</strong><small>hari menuju SNBT</small></div>
+      <div class="card stat"><span class="stat-ico">🔥</span><strong id="streak">0</strong><small>hari streak</small></div>
+      <div class="card stat"><span class="stat-ico">⚡</span><strong id="xpTotal">0</strong><small>total XP</small></div>
+    </section>
+
+    <section class="card tier">
+      <small id="tierKick"></small>
+      <div class="row between"><h2 id="tierTitle"></h2><span id="tierXp"></span></div>
+      <div class="progress"><div class="progress-bar" id="tierBar"></div></div>
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <div class="row between"><span class="kicker">Target kampus impian</span><a class="link" href="pages/skor.html">Atur ✎</a></div>
+        <h2 id="dCampus" style="margin-top:6px"></h2><p class="muted" id="dProdi"></p>
+        <div class="two-col" style="grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+          <div class="mini" style="text-align:left"><small>Target skor</small><strong id="dTarget">–</strong></div>
+          <div class="mini" style="text-align:left"><small id="dProjLbl">Proyeksi</small><strong id="dProj">–</strong></div>
+        </div>
+        <div class="progress" style="margin-top:12px"><div class="progress-bar" id="dBar"></div></div>
+      </div>
+      <div class="card">
+        <div class="row between"><span class="kicker">Riwayat tryout</span><a class="link" href="pages/skor.html">Selengkapnya & grafik ↗</a></div>
+        <div id="dTry"></div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <div class="section-head"><h2>Progres Belajar Hari Ini</h2><a class="link" href="pages/target.html">Atur target</a></div>
+        <div id="meters"></div>
+      </div>
+      <div class="card">
+        <div class="section-head"><h2>Jadwal Hari Ini</h2><a class="link" href="pages/jadwal.html">Lihat minggu</a></div>
+        <div class="progress" aria-hidden="true"><div class="progress-bar" id="planBar"></div></div>
+        <p class="muted" id="planInfo"></p>
+        <ul class="targets" id="planList"></ul>
+      </div>
+    </section>
+
+    <section class="card" style="background:linear-gradient(135deg,var(--lavender-soft),var(--pink-soft))">
+      <div class="row between"><div><span class="kicker">Hari ini</span><h2 id="hrText" style="margin:2px 0"></h2><p class="muted" id="hrSub"></p></div><a class="btn small" href="pages/harian.html">Mulai →</a></div>
+    </section>
+
+    <section class="card" style="background:linear-gradient(135deg,var(--pink-soft),var(--peach-soft))">
+      <div class="row between"><div><span class="kicker">Flashcard</span><h2 id="fcText" style="margin:2px 0"></h2><p class="muted" id="fcSub"></p></div><a class="btn small" href="pages/kartu.html">Buka →</a></div>
+    </section>
+
+    <section class="card" id="target">
+      <div class="section-head">
+        <h2>Target Belajar Hari Ini</h2>
+        <button class="btn-ghost" id="resetBtn" type="button">Reset</button>
+      </div>
+      <div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+      <p class="muted" id="doneCount"></p>
+      <ul class="targets" id="targetList"></ul>
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <div class="section-head"><h2>Aktivitas Harian</h2><a class="link" href="pages/statistik.html">Statistik</a></div>
+        <p class="muted" id="calTitle"></p>
+        <div id="calBody"></div>
+        <div class="row between" style="margin-top:8px"><div id="calLegend"></div><span class="muted" id="calTotal"></span></div>
+      </div>
+      <div class="card"><div class="section-head"><h2>Proporsi Waktu Hari Ini</h2></div><div id="dayDonut"></div></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head"><h2>Ringkasan Hasil Latihan</h2><a class="link" href="pages/evaluasi.html">Evaluasi lengkap</a></div>
+      <div class="mini-stats four" id="summary"></div>
+      <div class="stack" id="lastSessions" style="margin-top:12px"></div>
+    </section>
+
+    <section id="subtes">
+      <h2 class="section-title">Latihan Subtes SNBT</h2>
+      <div class="grid" id="subtestGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">Dibuat dengan 💜 untuk pejuang SNBT 2027 · Lulastudy · Soal contoh orisinal, bukan soal resmi SNBT</footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/mascot.js"></script>
+  <script src="js/stats.js"></script>
+  <script src="js/tryout.js"></script>
+  <script src="js/materi.js"></script>
+  <script src="js/plan.js"></script>
+  <script src="js/bank-soal.js"></script>
+  <script src="js/soal-tambahan.js"></script>
+  <script src="js/bacaan-data.js"></script>
+  <script src="js/kartu-data.js"></script>
+  <script src="js/lip-data.js"></script>
+  <script src="js/bantu-en.js"></script>
+  <script src="js/srs.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
